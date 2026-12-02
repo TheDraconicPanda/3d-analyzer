@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "3d-clearance-analyzer"
+version = "0.1.0"
+description = "Geometry and mechanical-clearance analysis for 3MF and STL assemblies"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "TheDraconicPanda" }]
+dependencies = [
+  "numpy>=1.26,<3",
+  "scipy>=1.11",
+  "trimesh>=4.4",
+]
+
+[project.optional-dependencies]
+three-mf = [
+  "lib3mf>=2.4",
+]
+boolean = [
+  "manifold3d>=3.0",
+]
+visualization = [
+  "pyvista>=0.43",
+]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+clearance-analyzer = "clearance_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
