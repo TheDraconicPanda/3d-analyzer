@@ -4,19 +4,19 @@ A Python toolkit for inspecting 3MF and STL assemblies, measuring geometric clea
 
 ## Project status
 
-**Stage:** Milestone 2 — initial 3MF/STL import implementation  
+**Stage:** Milestone 2 — Core importer implemented; real-project validation remains  
 **Version:** 0.1.0-dev
 
-The importer reads 3MF Core mesh objects, component objects, build-item instances, and affine transforms. STL files are imported as a single mesh. The command-line inspection report lists part identity, mesh dimensions, and placement transforms.
+The importer reads 3MF Core mesh objects, component objects, build-item instances, and affine transforms. STL files are imported as a single part. The command-line inspection report lists part identity, mesh dimensions, and placement transforms.
 
 ## Current import scope
 
 - 3MF Core mesh resources and build items.
 - Repeated build instances of the same object.
-- Nested component objects and their transforms.
-- 3MF units converted to internal millimetres.
+- Nested component objects and composed component/build transforms.
+- 3MF units converted to millimetres.
 - STL mesh import with an explicit warning that STL does not encode units.
-- Unsupported extensions and malformed 3MF transforms are rejected with clear errors.
+- Duplicate object identifiers, cyclic/missing component references, unsupported units, malformed transforms, malformed XML, and corrupt archives produce clear errors.
 
 Slicer-specific Bambu Studio metadata, painting, material assignments, supports, modifier semantics, and plate UI state are not yet interpreted. A representative Bambu Studio project is still required to validate how its additional metadata maps to the core model objects.
 
@@ -31,8 +31,8 @@ python -m pip install -e ".[dev]"
 Inspect a model:
 
 ```powershell
-clearance-analyzer inspect "path\to\assembly.3mf"
-clearance-analyzer inspect "path\to\part.stl"
+clearance-analyzer inspect "path\\to\\assembly.3mf"
+clearance-analyzer inspect "path\\to\\part.stl"
 ```
 
 The output is JSON and includes each placed part's local mesh bounds and 4×4 assembly transform. Use `part.world_mesh` in Python to obtain a copy positioned in assembly coordinates.
