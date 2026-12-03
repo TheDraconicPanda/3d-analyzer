@@ -109,13 +109,17 @@ def load_3mf(path: str | Path) -> ImportedAssembly:
                     continue
                 offset = sum(len(block) for block in vertices)
                 block_vertices = np.array(
-                    [[float(v.attrib["x"]), float(v.attrib["y"]), float(v.attrib["z"])]
-                     for v in vertex_element],
+                    [
+                        [float(v.attrib["x"]), float(v.attrib["y"]), float(v.attrib["z"])]
+                        for v in vertex_element
+                    ],
                     dtype=float,
                 )
                 block_faces = np.array(
-                    [[int(t.attrib["v1"]), int(t.attrib["v2"]), int(t.attrib["v3"])]
-                     for t in triangle_element],
+                    [
+                        [int(t.attrib["v1"]), int(t.attrib["v2"]), int(t.attrib["v3"])]
+                        for t in triangle_element
+                    ],
                     dtype=np.int64,
                 )
                 if len(block_vertices) and len(block_faces):
