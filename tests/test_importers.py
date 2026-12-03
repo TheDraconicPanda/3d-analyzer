@@ -3,11 +3,10 @@ from __future__ import annotations
 import zipfile
 from pathlib import Path
 
+from clearance_analyzer.importer import ThreeMFImportError, load_model
 import numpy as np
 import pytest
 import trimesh
-
-from clearance_analyzer.importer import ThreeMFImportError, load_model
 
 
 MODEL_XML = """<?xml version="1.0" encoding="UTF-8"?>
