@@ -2,30 +2,31 @@
 
 ## Milestone 1 — Repository foundation
 
-**Deliverables**
-- Python package and dependency configuration.
-- Documented local development setup.
-- Initial automated tests.
-- GitHub Actions continuous integration.
-- Defined measurement principles and project boundaries.
-
-**Exit criteria**
-- Package installs in a clean Python 3.11+ environment.
-- The command-line entry point runs.
-- Tests and Ruff checks pass locally and in CI.
+**Status:** Complete. The package installs, and local tests and Ruff checks pass.
 
 ## Milestone 2 — 3MF/STL import and component inventory
 
-**Deliverables**
+**Status:** Initial implementation in progress.
+
+**Implemented**
 - Import STL meshes.
-- Inspect 3MF model/build items and component instances.
-- Preserve object names, transforms, units, and assembly placement when present.
-- Report component count, dimensions, bounds, and mesh validity.
-- Explicit warnings for unsupported 3MF features or ambiguous units.
+- Read 3MF Core mesh resources, build items, and repeated instances.
+- Resolve nested component objects and transforms.
+- Convert declared 3MF units to millimetres.
+- Preserve each build instance's object identity and assembly transform.
+- Provide a JSON CLI inventory command.
+- Test synthetic 3MF and STL fixtures.
+
+**Remaining**
+- Validate against representative Bambu Studio 3MF projects.
+- Parse slicer-specific object names and plate metadata where useful.
+- Expand coverage for multi-object projects, component hierarchies, and malformed archives.
+- Document unsupported 3MF extensions and metadata.
 
 **Exit criteria**
 - Test fixtures cover single STL, multi-object 3MF, transformed instances, and malformed input.
 - Component inventory matches independently verified source-model information.
+- A real Bambu Studio project has been imported and reviewed.
 
 ## Milestone 3 — Static geometry analysis
 
