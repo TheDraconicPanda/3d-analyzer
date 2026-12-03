@@ -9,7 +9,6 @@ import trimesh
 
 from clearance_analyzer.importer import ThreeMFImportError, load_model
 
-
 MODEL_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
        unit="millimeter" xml:lang="en-US">
