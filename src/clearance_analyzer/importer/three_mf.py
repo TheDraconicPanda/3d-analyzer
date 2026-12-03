@@ -38,9 +38,9 @@ def _matrix(value: str | None) -> np.ndarray:
     values = [float(item) for item in value.split()]
     if len(values) != 12:
         raise ThreeMFImportError("A 3MF transform must contain exactly 12 numbers.")
-    a, b, c, d, e, f, g, h, i, j, k, l = values
+    a, b, c, d, e, f, g, h, i, j, k, translation_z = values
     result[:3, :3] = np.array([[a, d, g], [b, e, h], [c, f, i]], dtype=float)
-    result[:3, 3] = [j, k, l]
+    result[:3, 3] = [j, k, translation_z]
     return result
 
 
@@ -131,7 +131,8 @@ def load_3mf(path: str | Path) -> ImportedAssembly:
                     child_mesh = resolve_object(child_id)
                     child_mesh.apply_transform(_matrix(component.attrib.get("transform")))
                     vertices.append(np.asarray(child_mesh.vertices))
-                    faces.append(np.asarray(child_mesh.faces) + sum(len(block) for block in vertices[:-1]))
+                    face_offset = sum(len(block) for block in vertices[:-1])
+                    faces.append(np.asarray(child_mesh.faces) + face_offset)
 
         resolving.remove(object_id)
         if not vertices or not faces:
