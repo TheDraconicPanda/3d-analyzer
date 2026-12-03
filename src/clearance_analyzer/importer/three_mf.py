@@ -35,9 +35,14 @@ def _matrix(value: str | None) -> np.ndarray:
     result = np.eye(4, dtype=float)
     if not value:
         return result
-    values = [float(item) for item in value.split()]
+    try:
+        values = [float(item) for item in value.split()]
+    except ValueError as exc:
+        raise ThreeMFImportError("A 3MF transform must contain only numeric values.") from exc
     if len(values) != 12:
         raise ThreeMFImportError("A 3MF transform must contain exactly 12 numbers.")
+    if not np.isfinite(values).all():
+        raise ThreeMFImportError("A 3MF transform cannot contain NaN or infinity.")
     a, b, c, d, e, f, g, h, i, j, k, translation_z = values
     result[:3, :3] = np.array([[a, d, g], [b, e, h], [c, f, i]], dtype=float)
     result[:3, 3] = [j, k, translation_z]
@@ -83,6 +88,8 @@ def load_3mf(path: str | Path) -> ImportedAssembly:
         if _tag(element) == "object":
             object_id = element.attrib.get("id")
             if object_id:
+                if object_id in objects:
+                    raise ThreeMFImportError(f"Duplicate 3MF object id: {object_id}.")
                 objects[object_id] = element
 
     resolved: dict[str, trimesh.Trimesh] = {}
