@@ -4,23 +4,40 @@ A Python toolkit for inspecting 3MF and STL assemblies, measuring geometric clea
 
 ## Project status
 
-**Stage:** Foundation / project setup  
+**Stage:** Milestone 2 — initial 3MF/STL import implementation  
 **Version:** 0.1.0-dev
 
-The initial milestone establishes the repository structure, development dependencies, automated tests, and continuous integration. Geometry analysis will be implemented only after the project foundation is in place.
+The importer reads 3MF Core mesh objects, component objects, build-item instances, and affine transforms. STL files are imported as a single mesh. The command-line inspection report lists part identity, mesh dimensions, and placement transforms.
 
-## Planned capabilities
+## Current import scope
 
-- Import 3MF projects and STL meshes.
-- Preserve component identity, transforms, and assembly placement where available.
-- Validate meshes and report unsupported or ambiguous geometry.
-- Measure minimum surface-to-surface distances.
-- Detect intersections separately from distance measurements.
-- Define mechanical joints and simulate their movement.
-- Identify collisions throughout a joint's range of motion.
-- Export machine-readable results and human-readable reports.
+- 3MF Core mesh resources and build items.
+- Repeated build instances of the same object.
+- Nested component objects and their transforms.
+- 3MF units converted to internal millimetres.
+- STL mesh import with an explicit warning that STL does not encode units.
+- Unsupported extensions and malformed 3MF transforms are rejected with clear errors.
 
-## Important measurement principles
+Slicer-specific Bambu Studio metadata, painting, material assignments, supports, modifier semantics, and plate UI state are not yet interpreted. A representative Bambu Studio project is still required to validate how its additional metadata maps to the core model objects.
+
+## Quick start
+
+Install the package and development tools:
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+Inspect a model:
+
+```powershell
+clearance-analyzer inspect "path\to\assembly.3mf"
+clearance-analyzer inspect "path\to\part.stl"
+```
+
+The output is JSON and includes each placed part's local mesh bounds and 4×4 assembly transform. Use `part.world_mesh` in Python to obtain a copy positioned in assembly coordinates.
+
+## Measurement principles
 
 - All internal distances are expressed in millimetres.
 - A positive surface distance means separated surfaces.
@@ -32,57 +49,11 @@ The initial milestone establishes the repository structure, development dependen
 
 - Python 3.11+
 - Trimesh and NumPy for mesh processing
-- lib3mf for dedicated 3MF handling where needed
+- lib3mf for additional 3MF features where needed
 - Manifold3D for robust Boolean operations where appropriate
 - PyVista for 3D visualization
 - pytest for automated tests
 - Ruff for linting and formatting
-
-Dependencies will be introduced incrementally and pinned or constrained in the project configuration as the implementation develops.
-
-## Development setup
-
-Create and activate a virtual environment:
-
-### Windows PowerShell
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-```
-
-### macOS / Linux
-
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-```
-
-Run the tests:
-
-```bash
-pytest
-```
-
-Run lint checks:
-
-```bash
-ruff check .
-ruff format --check .
-```
-
-## Repository layout
-
-```text
-src/clearance_analyzer/   Application package
-tests/                    Automated tests and test fixtures
-examples/                 Example inputs and usage
-docs/                     Design and measurement documentation
-```
 
 ## Roadmap
 
@@ -95,7 +66,3 @@ docs/                     Design and measurement documentation
 7. Validation and 1.0 release.
 
 See [docs/ROADMAP.md](docs/ROADMAP.md) for milestone details.
-
-## Scope of the first release
-
-The first functional release will prioritize trustworthy geometry measurements and explicit limitations over automatic mechanical interpretation. Joint relationships will initially be defined by the user rather than guessed by the software.
