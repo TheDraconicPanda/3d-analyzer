@@ -6,25 +6,27 @@
 
 ## Milestone 2 — 3MF/STL import and component inventory
 
-**Status:** Initial implementation in progress.
+**Status:** Core importer implemented; awaiting validation against a real Bambu Studio project.
 
 **Implemented**
-- Import STL meshes.
+- Import STL meshes, with an explicit millimetre assumption warning.
 - Read 3MF Core mesh resources, build items, and repeated instances.
-- Resolve nested component objects and transforms.
+- Resolve nested component objects and compose component/build transforms.
 - Convert declared 3MF units to millimetres.
-- Preserve each build instance's object identity and assembly transform.
+- Preserve each build instance's object identity, instance index, and assembly transform.
 - Provide a JSON CLI inventory command.
-- Test synthetic 3MF and STL fixtures.
+- Reject duplicate object IDs, cyclic or missing component references, unsupported units, malformed transforms/XML, and corrupt archives.
+- Add synthetic regression tests for multiple instances, unit conversion, component transforms, invalid references, and malformed input.
 
 **Remaining**
 - Validate against representative Bambu Studio 3MF projects.
+- Verify imported part names, counts, dimensions, and placements against Bambu Studio.
 - Parse slicer-specific object names and plate metadata where useful.
-- Expand coverage for multi-object projects, component hierarchies, and malformed archives.
+- Expand coverage for real-world multi-plate projects and any additional 3MF extensions encountered.
 - Document unsupported 3MF extensions and metadata.
 
 **Exit criteria**
-- Test fixtures cover single STL, multi-object 3MF, transformed instances, and malformed input.
+- Test fixtures cover single STL, multi-object 3MF, transformed instances, component hierarchies, and malformed input.
 - Component inventory matches independently verified source-model information.
 - A real Bambu Studio project has been imported and reviewed.
 
