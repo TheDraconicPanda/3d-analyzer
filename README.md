@@ -4,7 +4,7 @@ A Python toolkit for inspecting 3MF and STL assemblies, measuring geometric clea
 
 ## Project status
 
-**Stage:** Milestone 2 — Core importer implemented; real-project validation remains  
+**Stage:** Milestone 2 — Core importer implemented; real-project validation in progress  
 **Version:** 0.1.0-dev
 
 The importer reads 3MF Core mesh objects, component objects, build-item instances, and affine transforms. STL files are imported as a single part. The command-line inspection report lists part identity, mesh dimensions, and placement transforms.
@@ -16,9 +16,11 @@ The importer reads 3MF Core mesh objects, component objects, build-item instance
 - Nested component objects and composed component/build transforms.
 - 3MF units converted to millimetres.
 - STL mesh import with an explicit warning that STL does not encode units.
-- Duplicate object identifiers, cyclic/missing component references, unsupported units, malformed transforms, malformed XML, and corrupt archives produce clear errors.
+- Bambu Studio assembly objects with external component model paths, through the explicit `load_bambu_assembly(path, object_id)` API.
+- Bambu assembly import preserves direct component meshes as separate parts and can remove the printer-bed placement translation while retaining assembly scale and orientation.
+- Duplicate object identifiers, cyclic/missing component references, unsupported units, malformed transforms, malformed XML, and corrupt archives produce clear errors in the Core importer.
 
-Slicer-specific Bambu Studio metadata, painting, material assignments, supports, modifier semantics, and plate UI state are not yet interpreted. A representative Bambu Studio project is still required to validate how its additional metadata maps to the core model objects.
+Slicer-specific painting, material assignments, supports, modifier semantics, and plate UI state are not interpreted. The Bambu assembly importer reads only the selected assembly object's direct component references and optional per-part names from `Metadata/model_settings.config`.
 
 ## Quick start
 
@@ -35,7 +37,17 @@ clearance-analyzer inspect "path\\to\\assembly.3mf"
 clearance-analyzer inspect "path\\to\\part.stl"
 ```
 
-The output is JSON and includes each placed part's local mesh bounds and 4×4 assembly transform. Use `part.world_mesh` in Python to obtain a copy positioned in assembly coordinates.
+Import a Bambu Studio assembly while preserving its individual components:
+
+```python
+from clearance_analyzer.importer import load_bambu_assembly
+
+assembly = load_bambu_assembly("project.3mf", object_id="44")
+for part in assembly.parts:
+    print(part.name, part.world_mesh.bounds)
+```
+
+By default, the selected assembly's printer-bed translation is removed. Its build scale and orientation are retained. Pass `normalize_placement=False` to preserve the full build-item placement.
 
 ## Measurement principles
 
