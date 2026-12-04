@@ -67,3 +67,15 @@ These pairs have matching triangle counts and matching dimensions/centres mirror
 - Components 5 and 13 are exact coincident duplicates in the extracted source: identical vertex arrays, identical face arrays, identical bounds, and identical volume. Each has 14,480 triangles.
 - Both instances are retained. Do not delete or merge either automatically.
 - Until the source author/model is checked, treat this as a source-assembly ambiguity. Clearance and collision reports should identify this pair as a known duplicate rather than report it as an ordinary accidental collision.
+
+
+## Static contact baseline
+
+A triangle-surface intersection check was run on the extracted component meshes in the source assembly pose.
+
+- 54 component pairs have overlapping axis-aligned bounding boxes.
+- 52 pairs have a detected triangle-surface intersection using VTK `vtkCollisionDetectionFilter` in `AllContacts` mode (0.00001 mm tolerance).
+- 2 pairs have AABB overlap but no detected triangle-surface intersection: (14, 15) and (26, 34).
+- Pair (5, 13) is the exact coincident duplicate noted above.
+
+The contact-cell count is a diagnostic count, not penetration depth, overlap volume, or contact area. This is a static-pose baseline only. It does not establish whether each contact is mechanically intended and does not replace articulation testing. The machine-readable pair list is in `src/clearance_analyzer/reference_profiles/dummy13tpu200_static_contacts.json`.
