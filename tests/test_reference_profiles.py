@@ -31,7 +31,6 @@ def test_rejects_unknown_reference_profile(loader) -> None:
         loader("not-a-profile")
 
 
-
 def test_reference_profile_exposes_provisional_joint_topology() -> None:
     profile = load_reference_profile()
 
