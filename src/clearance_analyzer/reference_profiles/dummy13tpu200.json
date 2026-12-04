@@ -1,0 +1,695 @@
+{
+  "profile_name": "Dummy13TPU200 fixed reference skeleton",
+  "source_file": "Dummy13TPU200.3mf",
+  "units": "mm",
+  "coordinate_system": "assembly-local; printer-bed translation removed; 2x scale retained",
+  "immutable_reference": true,
+  "component_count": 43,
+  "identity_status": "provisional_spatial_regions_only",
+  "axis_convention": {
+    "positive_y": "head direction",
+    "negative_y": "feet direction",
+    "x": "model sides; not anatomical left/right"
+  },
+  "regions": {
+    "head_neck_candidate": [
+      12,
+      24,
+      35
+    ],
+    "upper_torso_shoulder_junction": [
+      1,
+      2,
+      14,
+      16,
+      26,
+      30,
+      32,
+      34
+    ],
+    "central_torso_waist_pelvis": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      13,
+      29,
+      39,
+      40
+    ],
+    "arm_assemblies": [
+      6,
+      11,
+      15,
+      17,
+      18,
+      21,
+      25,
+      27,
+      31,
+      36,
+      43
+    ],
+    "leg_assemblies": [
+      19,
+      20,
+      22,
+      23,
+      28,
+      33,
+      37,
+      38,
+      41,
+      42
+    ]
+  },
+  "mirrored_component_pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      27
+    ],
+    [
+      10,
+      29
+    ],
+    [
+      11,
+      43
+    ],
+    [
+      14,
+      34
+    ],
+    [
+      15,
+      26
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      18,
+      36
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      28,
+      38
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      33,
+      41
+    ],
+    [
+      37,
+      42
+    ]
+  ],
+  "notes": [
+    "Region assignments are inferred from assembled positions and are not verified anatomical labels.",
+    "Mirrored pairs match dimensions, centre positions mirrored across X=0 within 0.02 mm, and triangle counts; mesh equivalence is not asserted.",
+    "Do not modify the reference skeleton for armour fit. Modify armour geometry to fit this reference.",
+    "Digital mesh watertightness does not guarantee printed fit or physical durability."
+  ],
+  "reference_quality_flags": [
+    {
+      "type": "exact_coincident_duplicate",
+      "component_ids": [
+        5,
+        13
+      ],
+      "evidence": {
+        "vertices_identical": true,
+        "faces_identical": true,
+        "bounds_identical": true,
+        "triangle_count_each": 14480,
+        "volume_mm3_each": 559.3273578775668
+      },
+      "handling": "retain_both_and_exclude_from_ordinary_collision_warnings_until_source_is_verified"
+    }
+  ],
+  "joint_topology_status": "provisional_static_contact_graph",
+  "joint_topology_note": "Candidate connection regions inferred from static surface-intersection pairs in the assembled reference pose. These are not verified kinematic joints. Rotation axes, degrees of freedom, limits, and intended contact semantics remain unknown until geometry inspection and articulation validation.",
+  "coordinate_convention": {
+    "x": "model left/right axis; positive and negative X are used instead of anatomical left/right",
+    "y": "head-to-feet axis; positive Y points toward head",
+    "z": "thickness axis"
+  },
+  "candidate_joint_regions": [
+    {
+      "name": "neck_head_interface",
+      "component_pairs": [
+        [
+          12,
+          24
+        ],
+        [
+          12,
+          35
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          35
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          0.03,
+          112.91,
+          -3.85
+        ],
+        [
+          0.03,
+          92.88,
+          -3.99
+        ],
+        [
+          0.04,
+          90.75,
+          -4.07
+        ],
+        [
+          0.05,
+          94.13,
+          -3.17
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Centred chain of components at upper end of torso; distinguish head/neck contact from stacked decorative or structural elements."
+    },
+    {
+      "name": "shoulder_interfaces_positive_x",
+      "component_pairs": [
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          14,
+          32
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          25.24,
+          86.52,
+          -0.54
+        ],
+        [
+          25.89,
+          84.2,
+          -4.42
+        ],
+        [
+          12.41,
+          82.95,
+          -4.69
+        ],
+        [
+          12.37,
+          83.38,
+          -5.41
+        ],
+        [
+          11.63,
+          82.43,
+          -4.07
+        ],
+        [
+          29,
+          72.33,
+          0.22
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Candidate right-side shoulder/upper-arm chain; multiple contacts may represent a joint socket plus adjacent shell surfaces."
+    },
+    {
+      "name": "shoulder_interfaces_negative_x",
+      "component_pairs": [
+        [
+          1,
+          26
+        ],
+        [
+          1,
+          34
+        ],
+        [
+          16,
+          30
+        ],
+        [
+          16,
+          34
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          26,
+          27
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          -26.08,
+          84.23,
+          -4.42
+        ],
+        [
+          -25.26,
+          86.5,
+          -0.54
+        ],
+        [
+          -10.48,
+          82.5,
+          -3.82
+        ],
+        [
+          -12.51,
+          82.91,
+          -4.63
+        ],
+        [
+          -12.43,
+          83.46,
+          -5.3
+        ],
+        [
+          -28.99,
+          72.33,
+          0.21
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Mirrored candidate shoulder/upper-arm chain."
+    },
+    {
+      "name": "elbow_interfaces",
+      "component_pairs": [
+        [
+          6,
+          25
+        ],
+        [
+          27,
+          31
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          32.5,
+          47.41,
+          -2.26
+        ],
+        [
+          -32.48,
+          47.4,
+          -2.26
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Candidate bilateral elbow interfaces based on contacts between long arm components."
+    },
+    {
+      "name": "wrist_hand_interfaces",
+      "component_pairs": [
+        [
+          11,
+          36
+        ],
+        [
+          31,
+          43
+        ],
+        [
+          17,
+          36
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          18,
+          43
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          37.71,
+          20.05,
+          -4.72
+        ],
+        [
+          -34.08,
+          38.44,
+          -4.6
+        ],
+        [
+          40.19,
+          8.74,
+          -4.31
+        ],
+        [
+          -40.19,
+          8.75,
+          -4.31
+        ],
+        [
+          -37.72,
+          20.06,
+          -4.72
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "low",
+      "notes": "Distal arm contacts; component role ordering needs visual confirmation before assigning wrist versus hand."
+    },
+    {
+      "name": "hip_interfaces",
+      "component_pairs": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          29
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          29
+        ],
+        [
+          10,
+          28
+        ],
+        [
+          29,
+          38
+        ],
+        [
+          9,
+          40
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          15.72,
+          6.32,
+          -6.35
+        ],
+        [
+          16.03,
+          6.05,
+          -5.45
+        ],
+        [
+          -15.73,
+          6.34,
+          -6.34
+        ],
+        [
+          -15.98,
+          6.15,
+          -5.45
+        ],
+        [
+          16.18,
+          6.73,
+          -6.81
+        ],
+        [
+          -16.24,
+          7.03,
+          -6.69
+        ],
+        [
+          16.5,
+          -8.73,
+          0.79
+        ],
+        [
+          -16.5,
+          -8.72,
+          0.78
+        ],
+        [
+          -0.01,
+          6.43,
+          -6.46
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Candidate pelvis/hip/upper-leg connections; several overlapping interfaces may be stacked connector geometry rather than independent joints."
+    },
+    {
+      "name": "knee_interfaces",
+      "component_pairs": [
+        [
+          19,
+          28
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          19,
+          37
+        ],
+        [
+          22,
+          42
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          16.13,
+          -46.81,
+          -3.23
+        ],
+        [
+          -16.13,
+          -46.83,
+          -3.23
+        ],
+        [
+          16.11,
+          -59.4,
+          -5.73
+        ],
+        [
+          -16.11,
+          -59.41,
+          -5.74
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Candidate bilateral knee region; distinguish the primary pivot from adjacent limb overlap."
+    },
+    {
+      "name": "ankle_foot_interfaces",
+      "component_pairs": [
+        [
+          33,
+          37
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          20,
+          33
+        ],
+        [
+          23,
+          41
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          16.32,
+          -95.95,
+          -6.58
+        ],
+        [
+          -16.31,
+          -96.02,
+          -6.58
+        ],
+        [
+          17.03,
+          -114.28,
+          -4.38
+        ],
+        [
+          -17.04,
+          -114.28,
+          -4.32
+        ]
+      ],
+      "axis_status": "unknown",
+      "confidence": "medium",
+      "notes": "Candidate lower-leg/foot connection regions."
+    },
+    {
+      "name": "torso_internal_interfaces",
+      "component_pairs": [
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          39
+        ],
+        [
+          8,
+          39
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          7,
+          16
+        ]
+      ],
+      "approximate_contact_centres_mm": [
+        [
+          -0.63,
+          54.63,
+          -3.85
+        ],
+        [
+          -0.08,
+          55.97,
+          -3.28
+        ],
+        [
+          0.82,
+          33.72,
+          -1.32
+        ],
+        [
+          0.01,
+          30.04,
+          -2.84
+        ],
+        [
+          1.57,
+          27.77,
+          -0.31
+        ],
+        [
+          -0.02,
+          7.9,
+          -5.32
+        ],
+        [
+          -0.01,
+          6.85,
+          -6.58
+        ],
+        [
+          -0.05,
+          59.18,
+          -3.98
+        ]
+      ],
+      "axis_status": "not_applicable_until_part_roles_verified",
+      "confidence": "low",
+      "notes": "Static torso contacts; do not assume each pair is a movable joint."
+    }
+  ],
+  "articulation_limits_status": "not_measured",
+  "joint_axes_status": "not_measured"
+}

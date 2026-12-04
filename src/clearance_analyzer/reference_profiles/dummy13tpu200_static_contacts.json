@@ -1,0 +1,418 @@
+{
+  "profile_name": "Dummy13TPU200 fixed reference skeleton",
+  "source_file": "Dummy13TPU200.3mf",
+  "units": "mm",
+  "reference_pose": "as assembled in source 3MF",
+  "method": {
+    "broad_phase": "axis-aligned bounding-box overlap",
+    "surface_test": "VTK vtkCollisionDetectionFilter, AllContacts mode",
+    "tolerance_mm": 0.00001,
+    "meaning": "surface intersection detected between triangulated component surfaces; contact cell counts are diagnostic counts, not penetration depth or contact area",
+    "limitations": [
+      "does not measure penetration volume or minimum clearance",
+      "does not establish whether a contact is mechanically intended",
+      "static pose only; no articulation sweep"
+    ]
+  },
+  "summary": {
+    "aabb_overlap_pairs": 54,
+    "surface_intersection_pairs": 52,
+    "aabb_overlap_without_surface_intersection_pairs": 2,
+    "exact_coincident_duplicate_pairs": [
+      [
+        5,
+        13
+      ]
+    ]
+  },
+  "surface_intersections": [
+    {
+      "component_ids": [
+        1,
+        26
+      ],
+      "contact_cells": 684
+    },
+    {
+      "component_ids": [
+        1,
+        34
+      ],
+      "contact_cells": 805
+    },
+    {
+      "component_ids": [
+        2,
+        14
+      ],
+      "contact_cells": 803
+    },
+    {
+      "component_ids": [
+        2,
+        15
+      ],
+      "contact_cells": 680
+    },
+    {
+      "component_ids": [
+        3,
+        9
+      ],
+      "contact_cells": 1705
+    },
+    {
+      "component_ids": [
+        3,
+        10
+      ],
+      "contact_cells": 715
+    },
+    {
+      "component_ids": [
+        4,
+        9
+      ],
+      "contact_cells": 1707
+    },
+    {
+      "component_ids": [
+        4,
+        29
+      ],
+      "contact_cells": 731
+    },
+    {
+      "component_ids": [
+        5,
+        7
+      ],
+      "contact_cells": 2591
+    },
+    {
+      "component_ids": [
+        5,
+        13
+      ],
+      "contact_cells": 205207
+    },
+    {
+      "component_ids": [
+        5,
+        16
+      ],
+      "contact_cells": 989
+    },
+    {
+      "component_ids": [
+        6,
+        15
+      ],
+      "contact_cells": 1577
+    },
+    {
+      "component_ids": [
+        6,
+        25
+      ],
+      "contact_cells": 508
+    },
+    {
+      "component_ids": [
+        7,
+        8
+      ],
+      "contact_cells": 309
+    },
+    {
+      "component_ids": [
+        7,
+        13
+      ],
+      "contact_cells": 2629
+    },
+    {
+      "component_ids": [
+        7,
+        16
+      ],
+      "contact_cells": 417
+    },
+    {
+      "component_ids": [
+        7,
+        39
+      ],
+      "contact_cells": 841
+    },
+    {
+      "component_ids": [
+        8,
+        9
+      ],
+      "contact_cells": 653
+    },
+    {
+      "component_ids": [
+        8,
+        39
+      ],
+      "contact_cells": 870
+    },
+    {
+      "component_ids": [
+        8,
+        40
+      ],
+      "contact_cells": 705
+    },
+    {
+      "component_ids": [
+        9,
+        10
+      ],
+      "contact_cells": 614
+    },
+    {
+      "component_ids": [
+        9,
+        29
+      ],
+      "contact_cells": 668
+    },
+    {
+      "component_ids": [
+        9,
+        40
+      ],
+      "contact_cells": 1646
+    },
+    {
+      "component_ids": [
+        10,
+        28
+      ],
+      "contact_cells": 952
+    },
+    {
+      "component_ids": [
+        11,
+        25
+      ],
+      "contact_cells": 547
+    },
+    {
+      "component_ids": [
+        11,
+        36
+      ],
+      "contact_cells": 683
+    },
+    {
+      "component_ids": [
+        12,
+        16
+      ],
+      "contact_cells": 428
+    },
+    {
+      "component_ids": [
+        12,
+        24
+      ],
+      "contact_cells": 791
+    },
+    {
+      "component_ids": [
+        12,
+        35
+      ],
+      "contact_cells": 805
+    },
+    {
+      "component_ids": [
+        13,
+        16
+      ],
+      "contact_cells": 989
+    },
+    {
+      "component_ids": [
+        14,
+        16
+      ],
+      "contact_cells": 584
+    },
+    {
+      "component_ids": [
+        14,
+        32
+      ],
+      "contact_cells": 858
+    },
+    {
+      "component_ids": [
+        16,
+        30
+      ],
+      "contact_cells": 1968
+    },
+    {
+      "component_ids": [
+        16,
+        32
+      ],
+      "contact_cells": 2615
+    },
+    {
+      "component_ids": [
+        16,
+        34
+      ],
+      "contact_cells": 578
+    },
+    {
+      "component_ids": [
+        16,
+        35
+      ],
+      "contact_cells": 972
+    },
+    {
+      "component_ids": [
+        17,
+        36
+      ],
+      "contact_cells": 711
+    },
+    {
+      "component_ids": [
+        18,
+        21
+      ],
+      "contact_cells": 712
+    },
+    {
+      "component_ids": [
+        18,
+        43
+      ],
+      "contact_cells": 679
+    },
+    {
+      "component_ids": [
+        19,
+        28
+      ],
+      "contact_cells": 684
+    },
+    {
+      "component_ids": [
+        19,
+        37
+      ],
+      "contact_cells": 601
+    },
+    {
+      "component_ids": [
+        20,
+        33
+      ],
+      "contact_cells": 1784
+    },
+    {
+      "component_ids": [
+        22,
+        38
+      ],
+      "contact_cells": 684
+    },
+    {
+      "component_ids": [
+        22,
+        42
+      ],
+      "contact_cells": 599
+    },
+    {
+      "component_ids": [
+        23,
+        41
+      ],
+      "contact_cells": 1779
+    },
+    {
+      "component_ids": [
+        26,
+        27
+      ],
+      "contact_cells": 1579
+    },
+    {
+      "component_ids": [
+        27,
+        31
+      ],
+      "contact_cells": 508
+    },
+    {
+      "component_ids": [
+        29,
+        38
+      ],
+      "contact_cells": 954
+    },
+    {
+      "component_ids": [
+        30,
+        34
+      ],
+      "contact_cells": 840
+    },
+    {
+      "component_ids": [
+        31,
+        43
+      ],
+      "contact_cells": 547
+    },
+    {
+      "component_ids": [
+        33,
+        37
+      ],
+      "contact_cells": 344
+    },
+    {
+      "component_ids": [
+        41,
+        42
+      ],
+      "contact_cells": 343
+    }
+  ],
+  "aabb_overlap_without_surface_intersection": [
+    {
+      "component_ids": [
+        14,
+        15
+      ],
+      "overlap_extent_mm": [
+        11.543,
+        12.927,
+        17.997
+      ]
+    },
+    {
+      "component_ids": [
+        26,
+        34
+      ],
+      "overlap_extent_mm": [
+        11.543,
+        12.927,
+        17.997
+      ]
+    }
+  ]
+}

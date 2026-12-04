@@ -5,6 +5,7 @@ from clearance_analyzer.importer.api import (
     ImportedPart,
     ThreeMFImportError,
     load_3mf,
+    load_bambu_assembly,
     load_model,
     load_stl,
 )
@@ -14,6 +15,7 @@ __all__ = [
     "ImportedPart",
     "ThreeMFImportError",
     "load_3mf",
+    "load_bambu_assembly",
     "load_model",
     "load_stl",
 ]
