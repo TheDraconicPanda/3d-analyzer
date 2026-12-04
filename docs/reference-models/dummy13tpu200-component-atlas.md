@@ -60,3 +60,10 @@ These pairs have matching triangle counts and matching dimensions/centres mirror
 2. Identify which overlaps are intended joint engagements versus unintended interference.
 3. Establish articulation axes and movement limits from the assembled model.
 4. Use this unchanged reference for all armour fit tests.
+
+
+## Reference quality flag
+
+- Components 5 and 13 are exact coincident duplicates in the extracted source: identical vertex arrays, identical face arrays, identical bounds, and identical volume. Each has 14,480 triangles.
+- Both instances are retained. Do not delete or merge either automatically.
+- Until the source author/model is checked, treat this as a source-assembly ambiguity. Clearance and collision reports should identify this pair as a known duplicate rather than report it as an ordinary accidental collision.
