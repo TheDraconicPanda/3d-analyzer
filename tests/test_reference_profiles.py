@@ -29,3 +29,15 @@ def test_loads_dummy13tpu200_static_contact_baseline() -> None:
 def test_rejects_unknown_reference_profile(loader) -> None:
     with pytest.raises(ValueError, match="Unknown reference profile"):
         loader("not-a-profile")
+
+
+
+def test_reference_profile_exposes_provisional_joint_topology() -> None:
+    profile = load_reference_profile()
+
+    assert profile["joint_topology_status"] == "provisional_static_contact_graph"
+    assert profile["articulation_limits_status"] == "not_measured"
+    regions = {item["name"]: item for item in profile["candidate_joint_regions"]}
+    assert [6, 25] in regions["elbow_interfaces"]["component_pairs"]
+    assert [19, 28] in regions["knee_interfaces"]["component_pairs"]
+    assert regions["elbow_interfaces"]["axis_status"] == "unknown"
