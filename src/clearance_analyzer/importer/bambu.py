@@ -54,10 +54,7 @@ def _mesh_from_object(element: ET.Element, unit_scale: float) -> trimesh.Trimesh
         raise ThreeMFImportError("A 3MF component mesh is missing vertices or triangles.")
 
     vertices = np.asarray(
-        [
-            [float(vertex.attrib[key]) for key in ("x", "y", "z")]
-            for vertex in vertices_element
-        ],
+        [[float(vertex.attrib[key]) for key in ("x", "y", "z")] for vertex in vertices_element],
         dtype=float,
     )
     faces = np.asarray(
@@ -206,8 +203,7 @@ def load_bambu_assembly(
             )
             if child_object is None:
                 raise ThreeMFImportError(
-                    f"External component object {child_id!r} was not found in "
-                    f"{child_model_path!r}."
+                    f"External component object {child_id!r} was not found in {child_model_path!r}."
                 )
 
             mesh = _mesh_from_object(child_object, child_scale)
