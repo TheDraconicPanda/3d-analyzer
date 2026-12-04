@@ -1,0 +1,145 @@
+{
+  "profile_name": "Dummy13TPU200 fixed reference skeleton",
+  "source_file": "Dummy13TPU200.3mf",
+  "units": "mm",
+  "coordinate_system": "assembly-local; printer-bed translation removed; 2x scale retained",
+  "immutable_reference": true,
+  "component_count": 43,
+  "identity_status": "provisional_spatial_regions_only",
+  "axis_convention": {
+    "positive_y": "head direction",
+    "negative_y": "feet direction",
+    "x": "model sides; not anatomical left/right"
+  },
+  "regions": {
+    "head_neck_candidate": [
+      12,
+      24,
+      35
+    ],
+    "upper_torso_shoulder_junction": [
+      1,
+      2,
+      14,
+      16,
+      26,
+      30,
+      32,
+      34
+    ],
+    "central_torso_waist_pelvis": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      13,
+      29,
+      39,
+      40
+    ],
+    "arm_assemblies": [
+      6,
+      11,
+      15,
+      17,
+      18,
+      21,
+      25,
+      27,
+      31,
+      36,
+      43
+    ],
+    "leg_assemblies": [
+      19,
+      20,
+      22,
+      23,
+      28,
+      33,
+      37,
+      38,
+      41,
+      42
+    ]
+  },
+  "mirrored_component_pairs": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      27
+    ],
+    [
+      10,
+      29
+    ],
+    [
+      11,
+      43
+    ],
+    [
+      14,
+      34
+    ],
+    [
+      15,
+      26
+    ],
+    [
+      17,
+      21
+    ],
+    [
+      18,
+      36
+    ],
+    [
+      19,
+      22
+    ],
+    [
+      20,
+      23
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      28,
+      38
+    ],
+    [
+      30,
+      32
+    ],
+    [
+      33,
+      41
+    ],
+    [
+      37,
+      42
+    ]
+  ],
+  "notes": [
+    "Region assignments are inferred from assembled positions and are not verified anatomical labels.",
+    "Mirrored pairs match dimensions, centre positions mirrored across X=0 within 0.02 mm, and triangle counts; mesh equivalence is not asserted.",
+    "Do not modify the reference skeleton for armour fit. Modify armour geometry to fit this reference.",
+    "Digital mesh watertightness does not guarantee printed fit or physical durability."
+  ]
+}
