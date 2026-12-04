@@ -141,5 +141,22 @@
     "Mirrored pairs match dimensions, centre positions mirrored across X=0 within 0.02 mm, and triangle counts; mesh equivalence is not asserted.",
     "Do not modify the reference skeleton for armour fit. Modify armour geometry to fit this reference.",
     "Digital mesh watertightness does not guarantee printed fit or physical durability."
+  ],
+  "reference_quality_flags": [
+    {
+      "type": "exact_coincident_duplicate",
+      "component_ids": [
+        5,
+        13
+      ],
+      "evidence": {
+        "vertices_identical": true,
+        "faces_identical": true,
+        "bounds_identical": true,
+        "triangle_count_each": 14480,
+        "volume_mm3_each": 559.3273578775668
+      },
+      "handling": "retain_both_and_exclude_from_ordinary_collision_warnings_until_source_is_verified"
+    }
   ]
 }
