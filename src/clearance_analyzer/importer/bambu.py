@@ -12,8 +12,8 @@ import trimesh
 
 from clearance_analyzer.importer.models import ImportedAssembly, ImportedPart
 from clearance_analyzer.importer.three_mf import (
-    ThreeMFImportError,
     _UNIT_TO_MM,
+    ThreeMFImportError,
     _matrix,
 )
 
