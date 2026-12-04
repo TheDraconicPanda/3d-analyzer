@@ -89,6 +89,7 @@ def test_rejects_unsupported_extension(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="supported formats"):
         load_model(tmp_path / "model.obj")
 
+
 COMPONENT_MODEL_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" unit="millimeter">
   <resources>
