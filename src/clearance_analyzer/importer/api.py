@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from clearance_analyzer.importer.bambu import load_bambu_assembly
 from clearance_analyzer.importer.models import ImportedAssembly, ImportedPart
 from clearance_analyzer.importer.stl import load_stl
 from clearance_analyzer.importer.three_mf import ThreeMFImportError, load_3mf
@@ -23,6 +24,7 @@ __all__ = [
     "ImportedPart",
     "ThreeMFImportError",
     "load_3mf",
+    "load_bambu_assembly",
     "load_model",
     "load_stl",
 ]
